@@ -439,6 +439,127 @@ body:not(.is-teacher) .ov-card.hidden-sec{display:none}
   #btnNext{max-width:52vw}
   .tbtn{padding:5px 7px}
 }
+/* ═══════════════════════════════════════════════════════════════════
+   실습 슬라이드 (practice 레이아웃) · 워크시트 패널 · 완료 집계
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --ws:320px;
+  --green:#1f6e4c;
+  --green-soft:#eaf5ef;
+}
+
+/* ── 실습 슬라이드 ── */
+.slide.practice .slide-head{margin-top:10px}
+.pr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pr-badge{display:inline-block;background:var(--ink);color:#fff;font-size:14px;font-weight:900;letter-spacing:-.01em;padding:4px 12px 5px;border-radius:2px;line-height:1.3;white-space:nowrap}
+.pr-done-btn{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:900;letter-spacing:-.01em;padding:5px 14px 6px;border-radius:6px;border:1.8px solid var(--green);background:rgba(255,253,248,.88);color:var(--green);cursor:pointer;line-height:1.25;transition:background .15s,color .15s,transform .1s,box-shadow .15s;white-space:nowrap}
+.pr-done-btn:hover{background:var(--green-soft)}
+.pr-done-btn:active{transform:translateY(1px)}
+.pr-done-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pr-done-btn .pr-done-ico{display:none;font-weight:900}
+.pr-done-btn.is-done{background:var(--green);color:#fff;box-shadow:2px 2px 0 rgba(28,31,36,.75);border-color:var(--green)}
+.pr-done-btn.is-done:hover{background:#195c3f}
+.pr-done-btn.is-done .pr-done-ico{display:inline}
+.pr-count-badge{display:none;align-items:center;font-size:12.5px;font-weight:900;letter-spacing:-.01em;padding:3px 10px 4px;background:var(--yellow);border:1.5px solid var(--ink);border-radius:999px;white-space:nowrap;line-height:1.3}
+body.is-teacher .pr-count-badge{display:inline-flex}
+.pr-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(18px,2.4vw,34px);margin-top:clamp(12px,1.8vh,22px);align-items:start}
+.pr-left{min-width:0}
+.pr-steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.35vh,14px)}
+.pr-step{display:flex;gap:12px;align-items:flex-start}
+.pr-no{flex:none;width:28px;height:28px;border-radius:50%;border:1.7px solid var(--ink);display:grid;place-items:center;font-size:13.5px;font-weight:900;background:rgba(255,253,248,.78);margin-top:1px;line-height:1}
+.pr-step-tx{min-width:0}
+.pr-step-tx b{display:block;font-size:clamp(14.5px,1.15vw,16.5px);font-weight:800;letter-spacing:-.02em;line-height:1.45;word-break:keep-all}
+.pr-step-tx p{margin:2px 0 0;font-size:clamp(12.5px,.98vw,14px);font-weight:500;color:var(--ink-soft);line-height:1.55;letter-spacing:-.01em;word-break:keep-all}
+.pr-cond{margin-top:clamp(12px,2vh,20px);border-top:1.8px solid var(--ink)}
+.pr-cond-row{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(28,31,36,.22)}
+.pr-cond-k{flex:none;width:78px;font-size:13px;font-weight:900;letter-spacing:-.02em}
+.pr-cond-v{font-size:clamp(12.5px,.98vw,13.5px);font-weight:500;color:var(--ink-soft);line-height:1.55;letter-spacing:-.01em;word-break:keep-all}
+.pr-card{border:1.6px solid var(--ink);border-radius:3px;background:rgba(255,253,248,.92);box-shadow:5px 6px 0 rgba(28,31,36,.10);display:flex;flex-direction:column;max-height:min(56vh,540px)}
+.pr-card-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px 10px;border-bottom:1.4px solid rgba(28,31,36,.35)}
+.pr-card-title{font-size:clamp(14.5px,1.15vw,17px);font-weight:900;letter-spacing:-.025em;word-break:keep-all}
+.pr-copy{flex:none;background:var(--ink);color:#fff;border:1.6px solid var(--ink);border-radius:4px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;padding:5px 12px 6px;cursor:pointer;white-space:nowrap;line-height:1.3;transition:background .15s}
+.pr-copy:hover{background:#343a42}
+.pr-copy.is-copied{background:var(--green);border-color:var(--green)}
+.pr-copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pr-card-body{padding:14px 16px 16px;overflow-y:auto;scrollbar-width:thin}
+.pr-text{margin:0;font-size:clamp(14px,1.08vw,16px);font-weight:600;line-height:2.0;letter-spacing:-.01em;white-space:pre-wrap;word-break:keep-all;color:var(--ink)}
+.pr-blank{position:relative;display:inline-block;max-width:100%;vertical-align:baseline}
+.pr-blank-ghost{display:inline-block;visibility:hidden;white-space:pre;max-width:22em;overflow:hidden;font-weight:700;padding:0 14px 0 6px;min-width:3em}
+.pr-blank .pr-in{position:absolute;left:0;top:0;width:100%;height:100%;border:0;border-bottom:1.6px solid var(--ink);background:rgba(28,31,36,.07);color:var(--ink);font:inherit;font-weight:700;padding:0 8px 0 6px;margin:0;border-radius:2px 2px 0 0;outline:none}
+.pr-blank .pr-in::placeholder{color:#7b7f87;font-weight:600;opacity:1}
+.pr-blank .pr-in:focus{background:#fff6d6;box-shadow:0 0 0 1.5px var(--ink)}
+.pr-selwrap{position:relative;display:inline-block;vertical-align:baseline}
+.pr-selwrap::after{content:"▾";position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:11px;font-weight:900;line-height:1}
+.pr-sel{appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;color:var(--ink);background:rgba(28,31,36,.07);border:1.4px solid var(--ink);border-radius:3px;padding:1px 24px 1px 8px;margin:0 1px;cursor:pointer;line-height:1.55}
+.pr-sel:focus{outline:none;background:#fff6d6;box-shadow:0 0 0 1.5px var(--ink)}
+
+/* ── 목차: 실습 항목 완료 배지 (관리자 모드에서만) ── */
+.toc-item .toc-done{display:none}
+body.is-teacher .toc-item .toc-done{display:inline-block;margin-left:6px;font-size:10px;font-weight:900;padding:1px 5px;border:1.2px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);vertical-align:1px;white-space:nowrap;line-height:1.4}
+
+/* ── 관리자: 실습 완료 현황 (사이드바 하단) ── */
+.cp-panel{display:none;margin:10px 12px 0;padding:9px 11px 10px;border:1.5px solid var(--ink);border-radius:3px;background:rgba(255,253,248,.9);box-shadow:3px 4px 0 rgba(28,31,36,.10)}
+body.is-teacher .cp-panel{display:block}
+body.is-teacher.cp-hidden .cp-panel{display:none}
+.cp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.cp-head b{font-size:12.5px;font-weight:900;letter-spacing:-.02em}
+.cp-head .cp-tag{font-size:9.5px;font-weight:900;background:var(--yellow);border:1.2px solid var(--ink);border-radius:2px;padding:1px 5px;letter-spacing:.02em;white-space:nowrap}
+.cp-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed rgba(28,31,36,.3);font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1.4}
+.cp-row .cp-name{min-width:0;color:var(--ink-soft);word-break:keep-all}
+.cp-row .cp-n{flex:none;font-size:13.5px;font-weight:900;white-space:nowrap}
+.cp-btns{display:flex;gap:6px;margin-top:8px}
+.cp-btn{flex:1;border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:3px;font-size:11.5px;font-weight:800;padding:5px 4px 6px;cursor:pointer;white-space:nowrap;line-height:1.25}
+.cp-btn.ghost{background:rgba(255,253,248,.92);color:var(--ink)}
+.cp-btn:hover{opacity:.85}
+.cp-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cp-note{margin-top:7px;font-size:10px;font-weight:600;color:var(--muted);line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
+
+/* ── 우측 워크시트 패널 ── */
+.worksheet{position:fixed;top:0;right:0;bottom:0;width:var(--ws);z-index:38;display:flex;flex-direction:column;padding:12px 14px 14px;background:linear-gradient(180deg,#faf9f5,#f2f0ea 55%,#f4f2ed);border-left:1px solid rgba(28,31,36,.14);box-shadow:-6px 0 18px rgba(28,31,36,.06);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+.ws-tabs{flex:none;display:flex;align-items:flex-end;gap:2px;border-bottom:1.6px solid var(--ink);padding-right:2px}
+.ws-tab{position:relative;background:none;border:0;padding:7px 8px 8px;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2.6px solid transparent;margin-bottom:-1.6px;line-height:1.3}
+.ws-tab:hover{color:var(--ink)}
+.ws-tab.active{color:var(--ink);border-bottom-color:var(--ink);font-weight:900}
+.ws-tab:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.ws-collapse{margin-left:auto;background:none;border:0;font-size:12.5px;font-weight:800;color:var(--ink);cursor:pointer;padding:6px 6px 7px;line-height:1.3;white-space:nowrap;border-radius:4px}
+.ws-collapse:hover{background:rgba(28,31,36,.07)}
+.ws-editor{flex:1;min-height:0;margin-top:10px;display:flex}
+#wsText{flex:1;width:100%;min-height:0;resize:none;border:1.4px solid rgba(28,31,36,.55);border-radius:3px;background:#fffdf8;padding:12px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",monospace;font-size:12.5px;line-height:1.72;color:var(--ink);letter-spacing:-.01em;outline:none;scrollbar-width:thin}
+#wsText:focus{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.ws-actions{flex:none;display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding-top:10px}
+.ws-btn{background:none;border:1.5px solid transparent;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);padding:6px 8px;border-radius:4px;cursor:pointer;white-space:nowrap;line-height:1.3}
+.ws-btn:hover{background:rgba(28,31,36,.07)}
+.ws-btn:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.ws-btn-dark{background:var(--ink);color:#fff;border-color:var(--ink);padding:6px 14px}
+.ws-btn-dark:hover{background:#343a42}
+.ws-btn-dark.is-copied{background:var(--green);border-color:var(--green)}
+.ws-note{flex:none;margin-top:7px;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;line-height:1.5}
+.ws-open-btn{position:fixed;right:0;top:40%;transform:translateY(-50%);z-index:37;writing-mode:vertical-rl;text-orientation:upright;background:var(--yellow);color:var(--ink);border:1.6px solid var(--ink);border-right:0;border-radius:5px 0 0 5px;padding:14px 7px;font-size:12.5px;font-weight:900;letter-spacing:.08em;cursor:pointer;box-shadow:-3px 3px 0 rgba(28,31,36,.16);white-space:nowrap;line-height:1.2}
+.ws-open-btn:hover{background:#ffd84a}
+.ws-open-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+body.ws-open .ws-open-btn{display:none}
+
+@media (min-width:901px){
+  body.ws-open .main{margin-right:var(--ws)}
+  body.ws-open .notes{right:var(--ws)}
+  body:not(.ws-open) .worksheet{transform:translateX(104%)}
+}
+@media (max-width:900px){
+  .worksheet{width:min(88vw,360px);z-index:42;transform:translateX(104%);box-shadow:-12px 0 34px rgba(28,31,36,.28)}
+  body.ws-open .worksheet{transform:none}
+  body.ws-open .main{margin-right:0}
+  body.ws-open .scrim{opacity:1;pointer-events:auto}
+  .ws-open-btn{top:34%}
+}
+@media (max-width:860px){
+  .pr-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .pr-card{max-height:none}
+  .pr-card-body{overflow:visible}
+  .pr-text{line-height:2.05}
+  .pr-blank-ghost{max-width:16em}
+  .pr-cond-k{width:70px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
 }
@@ -454,6 +575,16 @@ body:not(.is-teacher) .ov-card.hidden-sec{display:none}
     <div class="brand" id="brand"></div>
     <nav class="toc" id="toc" aria-label="슬라이드 목차"></nav>
     <div class="side-foot" id="sideFoot"></div>
+    <!-- 관리자(강사) 모드 전용: 실습 완료 현황 -->
+    <div class="cp-panel" id="cpPanel" aria-label="실습 완료 현황">
+      <div class="cp-head"><b>실습 완료 현황</b><span class="cp-tag">관리자</span></div>
+      <div id="cpRows"></div>
+      <div class="cp-btns">
+        <button class="cp-btn" id="cpSim" type="button" title="테스트용 — 가짜 수강생 1명이 모든 실습을 끝낸 것으로 더합니다">시뮬레이션 +1</button>
+        <button class="cp-btn ghost" id="cpReset" type="button" title="모든 실습 완료 상태를 지웁니다">초기화</button>
+      </div>
+      <div class="cp-note" id="cpNote"></div>
+    </div>
   </aside>
   <div class="scrim" id="scrim"></div>
 
@@ -482,6 +613,7 @@ body:not(.is-teacher) .ov-card.hidden-sec{display:none}
             <input type="checkbox" id="chkLive" aria-label="설명 표시">
             <span class="switch" aria-hidden="true"><span class="knob"></span></span>
           </label>
+          <button class="tbtn" id="btnCompletion" type="button" title="실습별 완료 인원 현황 보기/숨기기 (관리자 전용)">실습 완료 현황</button>
           <button class="tbtn" id="btnAdminExit" type="button" title="관리자(강사) 모드에서 나가 수강생 모드로 돌아갑니다">관리자 나가기</button>
         </span>
       </div>
@@ -506,6 +638,27 @@ body:not(.is-teacher) .ov-card.hidden-sec{display:none}
       <path d="M4.2 7.2 C4.2 4.8 5.2 3.6 8.2 3.4 C35 2.5 65 3.7 92 3.1 C95.2 3 96.4 4.4 96.6 7.2 C97.4 35 96.5 65 97 92.8 C97 95.6 95.8 96.8 92.9 97 C62 97.6 38 96.4 8.2 97 C5.2 97 3.8 95.6 3.6 92.8 C2.8 62 3.6 38 4.2 7.2 Z"/>
     </svg>
   </main>
+
+  <!-- 우측 워크시트 패널 (내 작업표 · 프롬프트 모음 · 체크리스트) -->
+  <aside class="worksheet" id="worksheet" aria-label="내 워크시트">
+    <div class="ws-tabs" role="tablist" aria-label="워크시트 탭">
+      <button class="ws-tab" type="button" role="tab" data-tab="0" id="wsTab0">내 작업표</button>
+      <button class="ws-tab" type="button" role="tab" data-tab="1" id="wsTab1">프롬프트 모음</button>
+      <button class="ws-tab" type="button" role="tab" data-tab="2" id="wsTab2">체크리스트</button>
+      <button class="ws-collapse" id="wsCollapse" type="button" title="워크시트 접기">접기</button>
+    </div>
+    <div class="ws-editor">
+      <textarea id="wsText" spellcheck="false" aria-label="워크시트 내용" placeholder="여기에 자유롭게 적으세요"></textarea>
+    </div>
+    <div class="ws-actions">
+      <button class="ws-btn ws-btn-dark" id="wsCopy" type="button">복사</button>
+      <button class="ws-btn" id="wsDownload" type="button">파일로 받기</button>
+      <button class="ws-btn" id="wsUploadBtn" type="button">파일 불러오기</button>
+      <input type="file" id="wsFile" accept=".md,.txt,text/markdown,text/plain" hidden>
+    </div>
+    <div class="ws-note" id="wsNote">적는 대로 이 브라우저에 저장됩니다.</div>
+  </aside>
+  <button class="ws-open-btn" id="wsOpen" type="button" title="워크시트 열기">워크시트 열기</button>
 </div>
 
 <!-- 발표자 노트 -->
@@ -542,7 +695,11 @@ const DECK = {
    나중에 다른 기기·다른 브라우저까지 맞추고 싶으면:
      provider: "firebase"  → firebase: { databaseURL, path } 를 채우고
      provider: "supabase"  → supabase: { url, anonKey, table, id } 를 채운 뒤
-     아래 Sync 객체의 TODO 주석 자리에 connectFirebase() / connectSupabase()를 붙이면 됩니다. */
+     아래 Sync 객체의 TODO 주석 자리에 connectFirebase() / connectSupabase()를 붙이면 됩니다.
+   ※ 실습 ‘끝냈습니다’ 완료 집계는 바로 아래 CompletionSync 어댑터 훅
+      (reportCompletion · subscribeCompletions)을 쓰므로 Firebase databaseURL만 채우면
+      다른 기기(수강생 스마트폰 ↔ 강사 노트북)의 완료 상태까지 실시간으로 합산됩니다.
+      (지금 provider: "local"에서는 같은 브라우저 탭·창끼리만 즉시 합산) */
 const SYNC_CONFIG = {
   provider: "local",          // "local" | "firebase" | "supabase"
   channel: "ai-biseo-deck",   // BroadcastChannel 이름 (탭끼리 같은 값이어야 함)
@@ -595,6 +752,16 @@ const SYNC_CONFIG = {
        * 릴스/외부 카드    : { kind:"reel", img:"images/reel.jpg", url:"https://www.instagram.com/reel/…", title:"제목", desc:"설명", action:"인스타그램 릴스에서 열기" }
        * 작은 링크 카드    : { kind:"link", badge:"미니앱", title:"…", desc:"…", display:"…", href:"https://…" }
        → yt(또는 url)을 비워 두면 자리표시 카드가 되고, 클릭하면 안내가 뜹니다. 주소를 넣는 순간 썸네일·재생·원본 링크가 자동으로 붙습니다.
+
+   [practice 레이아웃] — 빈칸 채우기 실습 슬라이드 (layout: "practice")
+     badge      상단 검은 배지 글자 (예: "실습 1-1")
+     steps      [ { title, desc } ]  왼쪽 ①②③④ 번호 단계 안내
+     sooner     가로선 아래 ‘먼저 끝나면’ 안내 한 줄 / later: ‘늦어지면’ 안내 한 줄
+     prompt     { title, template, fields }
+                - template: 문장 틀. {{키}} 자리에 fields[키]가 들어갑니다.
+                - fields[키]: { label, type:"text", placeholder } 또는 { label, type:"select", options:[], default }
+                - ‘복사’를 누르면 채운 값 그대로 치환된 완성 문장이 복사됩니다. 빈칸은 ______로 남습니다.
+     → 새 실습을 추가하려면 이 모양의 객체를 SLIDES 배열에 끼워 넣기만 하면 목차·완료 집계가 자동으로 붙습니다.
    ══════════════════════════════════════════════════════════════════════ */
 const SLIDES = [
   /* ── 표지 ─────────────────────────────────────────────────────────── */
@@ -675,8 +842,8 @@ const SLIDES = [
       },
       {
         tag: "20분", art: "pencil", title: "실습 · 마무리",
-        desc: "손에 남는 것 — 내 요청 1줄과 체크리스트",
-        bullets: ["10분 실습: 나만의 첫 요청 1줄", "오늘부터 쓸 체크리스트 3가지", "질문은 익명으로 받아 Q&A"]
+        desc: "손에 남는 것 — 채운 조건표와 첫 요청 1줄",
+        bullets: ["실습 1-1 · 2-1: 빈칸만 채우고 복사", "오른쪽 워크시트에 적는 대로 저장", "질문은 익명으로 받아 Q&A"]
       }
     ],
     about: {
@@ -729,7 +896,44 @@ const SLIDES = [
       "화면의 세 문장을 그대로 복사해 써 보게 합니다. 바꿀 곳은 괄호 안 내 조건뿐입니다.",
       "요청마다 ‘결과의 모양(표·5건·3개)’을 정해 주는 것이 핵심입니다. 그러면 바로 쓸 수 있는 형태로 돌아옵니다.",
       "가린 뒤 넣기 실습: 이름·번호·계좌 대신 ‘A 거래처’, ‘카드 끝 1234’처럼 바꿔서 넣는 방법을 함께 보여 줍니다.",
-      "쓴 문장은 메모장이나 노트에 저장해 두세요. 내 조건표는 한 번 만들어 두면 계속 씁니다."
+      "쓴 문장은 메모장이나 노트에 저장해 두세요. 내 조건표는 한 번 만들어 두면 계속 씁니다.",
+      "오른쪽 워크시트(내 작업표 · 프롬프트 모음 · 체크리스트)는 적는 대로 이 브라우저에 저장됩니다. 오늘 만든 문장은 여기에 붙여 두면 강의가 끝나도 남습니다."
+    ]
+  },
+
+  /* ── 실습 1-1 (practice 레이아웃 · 1부) ──────────────────────────── */
+  {
+    id: "practice-1",
+    layout: "practice",
+    nav: "2 1부 · 돈(생계·행정)",
+    toc: "실습 1-1 · 공고 거르는 내 조건표",
+    badge: "실습 1-1",
+    title: "공고 거르는 내 조건표",
+    underline: "내 조건표",
+    subtitle: "1부에서 본 조건표를 내 말로 채워 봅니다. 빈칸을 채우고 ‘복사’만 누르면 됩니다.",
+    steps: [
+      { title: "빈칸 세 개를 채웁니다.", desc: "내가 하는 일, 빼는 조건, 남기는 조건. 한 줄이면 충분합니다." },
+      { title: "오른쪽 ‘복사’를 누릅니다.", desc: "채운 값 그대로 완성된 문장이 복사됩니다." },
+      { title: "AI 대화창에 붙여 넣습니다.", desc: "‘이번 주 공고’를 물어볼 때마다 앞에 붙여 씁니다." },
+      { title: "한 줄만 고쳐 봅니다.", desc: "너무 넓게 나오면 ‘남기는 조건’을 더 좁혀 주세요." }
+    ],
+    sooner: "‘빼는 조건’에 한 줄을 더 적어 봅니다. 전공·학위·나이처럼 나에게 걸리는 조건부터.",
+    later: "‘남기는 조건’은 비워 두고 복사해도 됩니다. 빈칸은 밑줄(__)로 남습니다.",
+    prompt: {
+      title: "내 조건표 만들기",
+      template: "나는 {{what}}이야. 지원사업 공고를 읽을 때 {{exclude}}은 빼고, {{keep}}만 남겨 줘.\n이번 주에 새로 올라온 공고 중 맞는 것 {{count}}을 마감일·제출처·필요 서류와 함께 정리해 줘.",
+      fields: {
+        what:    { label: "① 내가 하는 일", type: "text", placeholder: "예: 영상·글 작업을 하는 1인 제작자" },
+        exclude: { label: "② 빼는 조건", type: "text", placeholder: "예: 학위·전공 요건" },
+        keep:    { label: "③ 남기는 조건", type: "text", placeholder: "예: 예술활동증명으로 낼 수 있는 것" },
+        count:   { label: "④ 결과 개수", type: "select", options: ["5건", "3건", "10건"], default: "5건" }
+      }
+    },
+    notes: [
+      "실습 1-1은 3분입니다. 빈칸 세 개(하는 일, 빼는 조건, 남기는 조건)만 자기 말로 채우게 하고, 오른쪽 ‘복사’를 누르면 채운 값 그대로 문장이 복사됩니다.",
+      "강사 시연: 빈칸을 먼저 채워 보여 준 뒤 복사 → 대화형 AI 창에 붙여 넣고 결과를 함께 봅니다. ‘빼는 조건’에 학위·전공 요건을 적으면 후보가 확 줄어드는 걸 보여 주면 좋습니다.",
+      "빈칸을 비워 두고 복사하면 그 자리는 밑줄(__)로 남습니다. 다 채우지 못한 분은 그대로 복사해도 됩니다.",
+      "채운 값은 이 브라우저에 자동 저장됩니다. 새로고침해도 그대로 남으니 안심하고 새로 고쳐 보게 하세요."
     ]
   },
 
@@ -842,6 +1046,42 @@ const SLIDES = [
   },
 
   /* ── 5 10분 실습 ──────────────────────────────────────────────────── */
+  /* 실습 2-1 (practice 레이아웃) — 빈칸을 채우고 ‘복사’하면 완성된 첫 세팅 문장이 됩니다 */
+  {
+    id: "practice-2",
+    layout: "practice",
+    nav: "5 10분 실습",
+    toc: "실습 2-1 · 내 비서 첫 세팅하기",
+    badge: "실습 2-1",
+    title: "내 비서 첫 세팅하기",
+    underline: "첫 세팅",
+    subtitle: "내 맥락을 한 번만 적어 두면, 다음부터는 ‘첫 세팅’ 없이 바로 물어볼 수 있습니다.",
+    steps: [
+      { title: "빈칸 두 개와 고르기 세 개를 채웁니다.", desc: "내가 하는 일, 미루는 잔무, 요일, 챙겨 줄 일, 답의 모양." },
+      { title: "‘복사’를 눌러 비서에게 첫 메시지로 보냅니다.", desc: "도구는 무엇이든 좋습니다 — 피클·ChatGPT·클로드·제미나이." },
+      { title: "비서가 내 맥락을 요약해 돌려줍니다.", desc: "틀린 곳이 보이면 그 자리에서 고쳐 달라고 하세요." },
+      { title: "매주 같은 요일에 같은 모양으로 받아 봅니다.", desc: "루틴은 자주 말고, 드물게 한 가지부터." }
+    ],
+    sooner: "‘요즘 미루는 잔무’에 하나를 더 적어 봅니다. 두 개까지만 적어 두면 충분합니다.",
+    later: "‘요일’은 고르는 그대로 두고 복사한 뒤, “매주 월요일마다”라고 한 줄만 덧붙여도 됩니다.",
+    prompt: {
+      title: "내 비서 첫 세팅 — 내 맥락 카드",
+      template: "내 비서 첫 세팅이야. 나는 {{who}}이야. 요즘 제일 미루는 잔무는 {{chore}}야.\n매주 {{day}}에는 {{remind}} 알려 줘. 답은 {{shape}} 형태로만 해 줘.",
+      fields: {
+        who:    { label: "① 나는 누구", type: "text", placeholder: "예: 영상·글 작업을 하는 1인 제작자" },
+        chore:  { label: "② 미루는 잔무", type: "text", placeholder: "예: 지원사업 공고 찾기" },
+        day:    { label: "③ 요일", type: "select", options: ["월요일", "수요일", "금요일", "일요일"], default: "월요일" },
+        remind: { label: "④ 챙겨 줄 일", type: "text", placeholder: "예: 이번 주 새 공고 5건을" },
+        shape:  { label: "⑤ 답의 모양", type: "select", options: ["표", "3줄 요약", "체크리스트"], default: "표" }
+      }
+    },
+    notes: [
+      "실습 2-1은 ‘내 비서 첫 세팅’입니다. 하는 일, 미루는 잔무, 요일, 챙겨 줄 일, 답의 모양 — 다섯 가지만 채우고 복사해 비서에게 첫 메시지로 보냅니다.",
+      "도구는 무엇이든 좋습니다. 피클·ChatGPT·클로드·제미나이 어디에 붙여도 같은 방식으로 통합니다. 개인정보(계좌·주민번호·실명)는 적지 않게 안내합니다.",
+      "비서가 요약해 돌려주는 ‘내 맥락’이 틀리면 그 자리에서 고쳐 달라고 하게 합니다. 이 한 번의 세팅이 이후 모든 질문의 앞머리에 붙습니다.",
+      "시간이 남는 분은 오른쪽 워크시트 ‘프롬프트 모음’ 탭에 복사한 문장을 붙여 두게 하세요."
+    ]
+  },
   {
     id: "practice",
     nav: "5 10분 실습",
@@ -1131,6 +1371,86 @@ function viewVideoGrid(s) {
   return '<article class="slide">' + headHTML(s) + '<div class="vgrid" style="--vg-w:' + widths + '">' + cols + "</div></article>";
 }
 
+/* ---------- practice: 빈칸 채우기 실습 슬라이드 ---------- */
+function practiceStateKey(sid) { return "deck:practice:" + sid; }
+function loadPracticeState(sid) {
+  try {
+    const v = JSON.parse(localStorage.getItem(practiceStateKey(sid)) || "null");
+    if (v && typeof v === "object" && v.fields && typeof v.fields === "object") return v;
+  } catch (e) {}
+  return { fields: {} };
+}
+function savePracticeState(sid, st) { try { localStorage.setItem(practiceStateKey(sid), JSON.stringify(st)); } catch (e) {} }
+function practiceFieldValue(p, key, st) {
+  const f = (p.fields || {})[key] || {};
+  if (f.type === "select") {
+    const v = st.fields[key];
+    if (v && (f.options || []).indexOf(v) >= 0) return v;
+    return f.default || (f.options && f.options[0]) || "";
+  }
+  return typeof st.fields[key] === "string" ? st.fields[key] : "";
+}
+function practiceFieldHTML(p, key, st) {
+  const f = (p.fields || {})[key] || { type: "text" };
+  const val = practiceFieldValue(p, key, st);
+  if (f.type === "select") {
+    return '<span class="pr-selwrap"><select class="pr-sel" data-field="' + esc(key) + '" aria-label="' + esc(f.label || key) + '">' +
+      (f.options || []).map(o => '<option value="' + esc(o) + '"' + (o === val ? " selected" : "") + ">" + esc(o) + "</option>").join("") +
+      "</select></span>";
+  }
+  const ph = f.placeholder || "";
+  return '<span class="pr-blank"><span class="pr-blank-ghost" aria-hidden="true">' + esc(val || ph || " ") + '</span>' +
+    '<input class="pr-in" type="text" data-field="' + esc(key) + '" value="' + esc(val) + '" placeholder="' + esc(ph) + '" aria-label="' + esc(f.label || ph || key) + '" autocomplete="off" spellcheck="false"></span>';
+}
+function practicePromptHTML(p, st) {
+  const tpl = p.template || "";
+  const re = /\{\{\s*(\w+)\s*\}\}/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(tpl))) {
+    out += esc(tpl.slice(last, m.index)) + practiceFieldHTML(p, m[1], st);
+    last = re.lastIndex;
+  }
+  return out + esc(tpl.slice(last));
+}
+/* 채운 값 그대로 완성 프롬프트 문장 만들기 (빈칸은 ______로) */
+function practicePromptText(p, st) {
+  let empty = 0;
+  const text = (p.template || "").replace(/\{\{\s*(\w+)\s*\}\}/g, (all, key) => {
+    const v = String(practiceFieldValue(p, key, st) || "").trim();
+    if (v) return v;
+    empty++;
+    return "______";
+  });
+  return { text: text, empty: empty };
+}
+function viewPractice(s) {
+  const st = loadPracticeState(s.id);
+  const steps = (s.steps || []).map((x, i) =>
+    '<li class="pr-step"><span class="pr-no">' + (i + 1) + '</span><div class="pr-step-tx"><b>' + esc(x.title) + "</b>" +
+    (x.desc ? "<p>" + esc(x.desc) + "</p>" : "") + "</div></li>").join("");
+  const cond = (s.sooner || s.later)
+    ? '<div class="pr-cond">' +
+      (s.sooner ? '<div class="pr-cond-row"><span class="pr-cond-k">먼저 끝나면</span><span class="pr-cond-v">' + esc(s.sooner) + "</span></div>" : "") +
+      (s.later ? '<div class="pr-cond-row"><span class="pr-cond-k">늦어지면</span><span class="pr-cond-v">' + esc(s.later) + "</span></div>" : "") +
+      "</div>"
+    : "";
+  const p = s.prompt || {};
+  return '<article class="slide practice" data-slide="' + esc(s.id) + '">' +
+    '<div class="pr-top">' +
+      '<span class="pr-badge">' + esc(s.badge || "실습") + "</span>" +
+      '<button class="pr-done-btn" type="button" aria-pressed="false"><span class="pr-done-ico" aria-hidden="true">✓</span><span class="pr-done-tx">끝냈습니다</span></button>' +
+      '<span class="pr-count-badge" data-slide="' + esc(s.id) + '">완료 0명</span>' +
+    "</div>" +
+    headHTML(s) +
+    '<div class="pr-grid">' +
+      '<div class="pr-left"><ol class="pr-steps">' + steps + "</ol>" + cond + "</div>" +
+      '<div class="pr-right"><div class="pr-card">' +
+        '<div class="pr-card-head"><span class="pr-card-title">' + esc(p.title || "") + '</span><button class="pr-copy" type="button">복사</button></div>' +
+        '<div class="pr-card-body"><p class="pr-text">' + practicePromptHTML(p, st) + "</p></div>" +
+      "</div></div>" +
+    "</div></article>";
+}
+
 /* ══════════════════════════════════════════════════════════════════════
    6) 상태 · 해시 라우팅 · 목차 · 버튼
    ══════════════════════════════════════════════════════════════════════ */
@@ -1138,6 +1458,7 @@ const stage = $("#stage"), tocEl = $("#toc"), crumbEl = $("#crumb"), progressEl 
 const btnPrev = $("#btnPrev"), btnNext = $("#btnNext"), btnToc = $("#btnToc"), btnFull = $("#btnFull"), pageNoEl = $("#pageNo");
 const btnNotes = $("#btnNotes"), btnGrid = $("#btnGrid");
 const btnAdmin = $("#btnAdmin"), btnAdminExit = $("#btnAdminExit"), chkFollow = $("#chkFollow"), chkLive = $("#chkLive");
+const btnCompletion = $("#btnCompletion");
 const notesEl = $("#notes"), notesBody = $("#notesBody"), overlayEl = $("#overlay"), ovGrid = $("#ovGrid"), ovSub = $("#ovSub");
 const toastEl = $("#toast");
 const LIVE = { teacher: false, follow: false, live: false };
@@ -1172,11 +1493,13 @@ function renderSlide(s) {
   if (s.layout === "cover") html = viewCover(s);
   else if (s.layout === "videoGrid") html = viewVideoGrid(s);
   else if (s.layout === "table") html = viewTable(s);
+  else if (s.layout === "practice") html = viewPractice(s);
   else html = viewCards(s);
   stage.innerHTML = html;
   stage.scrollTop = 0;
   const el = stage.firstElementChild;
   if (el) { void el.offsetWidth; el.classList.add("enter"); }
+  updateCompletionUI();
 }
 
 function render() {
@@ -1205,7 +1528,7 @@ function buildTOC() {
   SLIDES.forEach((s, i) => {
     if (!s.nav) {
       s._group = -1;
-      html += '<a class="toc-item toc-solo" href="#' + esc(s.id) + '" data-idx="' + i + '"><span class="lbl">' + esc(s.toc) + "</span></a>";
+      html += '<a class="toc-item toc-solo" href="#' + esc(s.id) + '" data-idx="' + i + '"><span class="lbl">' + esc(s.toc) + "</span>" + tocDoneHTML(s) + "</a>";
       return;
     }
     if (s.nav !== cur) {
@@ -1219,11 +1542,12 @@ function buildTOC() {
         '</div><div class="toc-children">';
     }
     s._group = groups.length - 1;
-    html += '<a class="toc-item" href="#' + esc(s.id) + '" data-idx="' + i + '"><span class="lbl">' + esc(s.toc) + '</span><span class="live-tag">설명 중</span></a>';
+    html += '<a class="toc-item" href="#' + esc(s.id) + '" data-idx="' + i + '"><span class="lbl">' + esc(s.toc) + "</span>" + tocDoneHTML(s) + '<span class="live-tag">설명 중</span></a>';
   });
   if (groups.length) html += "</div></div>";
   tocEl.innerHTML = html;
 }
+function tocDoneHTML(s) { return s.layout === "practice" ? '<span class="toc-done" data-slide="' + esc(s.id) + '">완료 0</span>' : ""; }
 
 function updateTOC(idx) {
   const s = SLIDES[idx];
@@ -1352,9 +1676,397 @@ function tocIsMobile() { return window.matchMedia("(max-width: 900px)").matches;
 function tocVisible() { return tocIsMobile() ? document.body.classList.contains("toc-open") : !document.body.classList.contains("toc-collapsed"); }
 function updateTocBtn() { btnToc.textContent = tocVisible() ? "목록 접기" : "목록 펼치기"; }
 function toggleToc() {
-  if (tocIsMobile()) document.body.classList.toggle("toc-open");
-  else document.body.classList.toggle("toc-collapsed");
+  if (tocIsMobile()) {
+    const open = !document.body.classList.contains("toc-open");
+    document.body.classList.toggle("toc-open", open);
+    if (open && WS && WS.open) wsSetOpen(false, true);
+  } else document.body.classList.toggle("toc-collapsed");
   updateTocBtn();
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   6-B) 실습 완료 집계 · 워크시트 패널
+        — clientId · localStorage · BroadcastChannel · SYNC_CONFIG 어댑터 훅
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 이 브라우저(수강생) 고유 ID — localStorage에 저장됩니다 */
+const CLIENT_ID = (() => {
+  try {
+    let id = localStorage.getItem("deck:clientId");
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "c-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem("deck:clientId", id);
+    }
+    return id;
+  } catch (e) { return "c-" + Math.random().toString(36).slice(2, 10); }
+})();
+
+/* 완료 상태 — { [clientId]: { [slideId]: { done: true, updatedAt } } } */
+const COMPLETIONS_KEY = "deck:completions";
+function loadCompletionsAll() {
+  try { const v = JSON.parse(localStorage.getItem(COMPLETIONS_KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; }
+}
+let COMPLETIONS = loadCompletionsAll();
+function saveCompletionsAll() { try { localStorage.setItem(COMPLETIONS_KEY, JSON.stringify(COMPLETIONS)); } catch (e) {} }
+function practiceSlides() { return SLIDES.filter(s => s.layout === "practice"); }
+function countDone(slideId) {
+  let n = 0;
+  Object.keys(COMPLETIONS).forEach(cid => { const r = COMPLETIONS[cid] && COMPLETIONS[cid][slideId]; if (r && r.done) n++; });
+  return n;
+}
+function isMyDone(slideId) { const r = COMPLETIONS[CLIENT_ID] && COMPLETIONS[CLIENT_ID][slideId]; return !!(r && r.done); }
+function applyCompletionRecords(records) {
+  if (!Array.isArray(records)) records = [records];
+  records.forEach(r => {
+    if (!r || !r.clientId || !r.slideId) return;
+    COMPLETIONS[r.clientId] = COMPLETIONS[r.clientId] || {};
+    if (r.done) COMPLETIONS[r.clientId][r.slideId] = { done: true, updatedAt: +r.updatedAt || Date.now() };
+    else delete COMPLETIONS[r.clientId][r.slideId];
+  });
+  saveCompletionsAll();
+}
+function replaceCompletions(snapshot) {
+  const sims = {};
+  Object.keys(COMPLETIONS).forEach(cid => { if (cid.indexOf("sim-") === 0) sims[cid] = COMPLETIONS[cid]; });
+  COMPLETIONS = {};
+  Object.assign(COMPLETIONS, snapshot || {}, sims);
+  saveCompletionsAll();
+}
+
+/* ── SYNC_CONFIG 확장 자리 — 완료 상태 어댑터 훅 ──────────────────────
+   reportCompletion(rec)    : { slideId, clientId, done, updatedAt } 를 보관·전송
+   subscribeCompletions(cb) : 다른 기기의 완료 상태가 오면 cb(mode, payload) 호출
+                              mode "records" → payload(레코드 배열)를 더함
+                              mode "snapshot" → payload(전체 객체)로 교체
+                              mode "reset" → 전부 지움(관리자 초기화)
+   · provider "local"(기본): 같은 브라우저의 탭·창끼리만 즉시 동기화됩니다.
+   · provider "firebase" + firebase.databaseURL 을 채우면 Firebase Realtime Database
+     REST(EventSource 스트리밍)로 서로 다른 기기의 완료 상태까지 실시간 합산됩니다.
+   · provider "supabase" + supabase.url·anonKey 를 채우면 REST 폴링(3초)으로 합산됩니다.
+   자세한 설정은 README 의 ‘4) 다른 기기 실시간 집계’를 보세요. */
+const CompletionSync = (() => {
+  const cfg = SYNC_CONFIG;
+  const fbOn = () => cfg.provider === "firebase" && !!(cfg.firebase && cfg.firebase.databaseURL);
+  const sbOn = () => cfg.provider === "supabase" && !!(cfg.supabase && cfg.supabase.url && cfg.supabase.anonKey);
+  const fbBase = () => cfg.firebase.databaseURL.replace(/\/+$/, "");
+  const fbPath = () => (cfg.firebase.path || "decks/ai-biseo").replace(/^\/+|\/+$/g, "");
+
+  /* 1) 내 완료 상태를 다른 기기로 내보내기 */
+  function reportCompletion(rec) {
+    if (fbOn()) {
+      const url = fbBase() + "/" + fbPath() + "/completions/" + encodeURIComponent(rec.clientId) + "/" + encodeURIComponent(rec.slideId) + ".json";
+      fetch(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ done: !!rec.done, updatedAt: rec.updatedAt }) }).catch(() => {});
+    } else if (sbOn()) {
+      const url = cfg.supabase.url.replace(/\/+$/, "") + "/rest/v1/deck_completions?on_conflict=client_id,slide_id";
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: cfg.supabase.anonKey, Authorization: "Bearer " + cfg.supabase.anonKey, Prefer: "resolution=merge-duplicates" },
+        body: JSON.stringify({ client_id: rec.clientId, slide_id: rec.slideId, done: !!rec.done, updated_at: rec.updatedAt })
+      }).catch(() => {});
+    }
+  }
+
+  /* 관리자 초기화 — 원격 DB에도 알림 */
+  function clearRemote() {
+    if (fbOn()) fetch(fbBase() + "/" + fbPath() + "/completions.json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: "null" }).catch(() => {});
+  }
+
+  function normalizeTree(tree) {
+    const out = {};
+    if (!tree || typeof tree !== "object") return out;
+    Object.keys(tree).forEach(cid => {
+      const per = tree[cid];
+      if (!per || typeof per !== "object") return;
+      Object.keys(per).forEach(sid => {
+        const v = per[sid];
+        if (!v || typeof v !== "object") return;
+        (out[cid] = out[cid] || {})[sid] = { done: !!v.done, updatedAt: +v.updatedAt || 0 };
+      });
+    });
+    return out;
+  }
+  function setAt(tree, path, value) {
+    const parts = String(path || "/").split("/").filter(Boolean);
+    if (!parts.length) return (value && typeof value === "object") ? value : {};
+    let node = tree;
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (!node[parts[i]] || typeof node[parts[i]] !== "object") node[parts[i]] = {};
+      node = node[parts[i]];
+    }
+    const last = parts[parts.length - 1];
+    if (value === null) delete node[last]; else node[last] = value;
+    return tree;
+  }
+  function mergePatch(tree, path, data) {
+    if (!data || typeof data !== "object") return tree;
+    Object.keys(data).forEach(rel => {
+      const full = (String(path || "/").replace(/\/+$/, "") + "/" + rel.replace(/^\/+/, "")).replace(/\/+/g, "/");
+      tree = setAt(tree, full, data[rel]);
+    });
+    return tree;
+  }
+
+  /* 2) 다른 기기의 완료 상태 구독 */
+  function subscribeCompletions(cb) {
+    /* local — 같은 브라우저의 탭·창끼리 (기본) */
+    Sync.on(msg => {
+      if (msg.type === "completion" && msg.record) cb("records", [msg.record]);
+      else if (msg.type === "completionBatch" && Array.isArray(msg.records)) cb("records", msg.records);
+      else if (msg.type === "completionsReset") cb("reset", null);
+    });
+
+    /* firebase — Realtime Database REST 스트리밍 */
+    if (fbOn() && "EventSource" in window) {
+      try {
+        let tree = {};
+        const es = new EventSource(fbBase() + "/" + fbPath() + "/completions.json");
+        es.onmessage = ev => {
+          let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
+          if (!msg || typeof msg !== "object") return;
+          const path = msg.path || "/";
+          if (msg.event === "put") tree = (path === "/" || path === "") ? ((msg.data && typeof msg.data === "object") ? msg.data : {}) : setAt(tree, path, msg.data);
+          else if (msg.event === "patch") tree = mergePatch(tree, path, msg.data);
+          else if (msg.event === "cancel") return;
+          else return;
+          cb("snapshot", normalizeTree(tree));
+        };
+        return () => { try { es.close(); } catch (e) {} };
+      } catch (e) { console.warn("[SYNC] firebase 완료 구독 연결 실패 — local로 동작합니다.", e); }
+    }
+
+    /* supabase — REST 폴링 (3초) */
+    if (sbOn()) {
+      const url = cfg.supabase.url.replace(/\/+$/, "") + "/rest/v1/deck_completions?select=client_id,slide_id,done,updated_at";
+      const pull = () => fetch(url, { headers: { apikey: cfg.supabase.anonKey, Authorization: "Bearer " + cfg.supabase.anonKey } })
+        .then(r => r.ok ? r.json() : null)
+        .then(rows => {
+          if (!Array.isArray(rows)) return;
+          const snap = {};
+          rows.forEach(r => { if (!r || !r.client_id || !r.slide_id) return; (snap[r.client_id] = snap[r.client_id] || {})[r.slide_id] = { done: !!r.done, updatedAt: +r.updated_at || 0 }; });
+          cb("snapshot", snap);
+        }).catch(() => {});
+      pull();
+      const t = setInterval(pull, 3000);
+      return () => clearInterval(t);
+    }
+    return () => {};
+  }
+
+  return { reportCompletion, subscribeCompletions, clearRemote, remoteOn: () => fbOn() || sbOn() };
+})();
+
+/* ── 완료 상태 버튼·배지·현황판 갱신 ── */
+function refreshDoneButtons() {
+  $$(".pr-done-btn", stage).forEach(btn => {
+    const sl = btn.closest(".slide");
+    const slideId = sl && sl.dataset.slide;
+    const done = !!slideId && isMyDone(slideId);
+    btn.classList.toggle("is-done", done);
+    btn.setAttribute("aria-pressed", done ? "true" : "false");
+  });
+}
+function updateCompletionUI() {
+  const badge = $(".pr-count-badge", stage);
+  if (badge) badge.textContent = "완료 " + countDone(badge.dataset.slide) + "명";
+  $$(".toc-done", tocEl).forEach(el => { el.textContent = "완료 " + countDone(el.dataset.slide); });
+  $$("#cpRows .cp-n").forEach(el => { el.textContent = countDone(el.dataset.slide) + "명"; });
+  refreshDoneButtons();
+}
+function buildCompletionPanel() {
+  $("#cpRows").innerHTML = practiceSlides().map(s =>
+    '<div class="cp-row"><span class="cp-name">' + esc(s.badge || s.toc) + " · " + esc(s.title || s.toc) + '</span><b class="cp-n" data-slide="' + esc(s.id) + '">0명</b></div>').join("");
+  $("#cpNote").textContent = CompletionSync.remoteOn()
+    ? "다른 기기의 완료도 실시간으로 합산됩니다 (SYNC_CONFIG 무료 DB 연결됨)."
+    : "같은 브라우저의 탭·창끼리 즉시 합산 · 다른 기기(수강생 스마트폰 ↔ 강사 노트북)는 SYNC_CONFIG에 무료 DB를 연결하면 켜집니다.";
+}
+function setMyCompletion(slideId, done) {
+  const rec = { slideId: slideId, clientId: CLIENT_ID, done: !!done, updatedAt: Date.now() };
+  applyCompletionRecords([rec]);
+  Sync.send({ type: "completion", record: rec });        // 같은 브라우저의 다른 탭·창으로 즉시
+  CompletionSync.reportCompletion(rec);                   // SYNC_CONFIG에 DB를 연결하면 다른 기기로도
+  updateCompletionUI();
+  return rec;
+}
+/* 관리자: 시뮬레이션 +1 — 가짜 수강생 1명이 모든 실습을 끝낸 것으로 더함 */
+function simulateStudent() {
+  let n = 0;
+  Object.keys(COMPLETIONS).forEach(cid => { if (cid.indexOf("sim-") === 0) n++; });
+  const cid = "sim-" + (n + 1) + "-" + Math.random().toString(36).slice(2, 6);
+  const now = Date.now();
+  const recs = practiceSlides().map(s => ({ slideId: s.id, clientId: cid, done: true, updatedAt: now }));
+  applyCompletionRecords(recs);
+  Sync.send({ type: "completionBatch", records: recs });
+  updateCompletionUI();
+}
+/* 관리자: 초기화 — 모든 브라우저의 완료 상태를 지움 */
+function resetAllCompletions() {
+  COMPLETIONS = {};
+  saveCompletionsAll();
+  Sync.send({ type: "completionsReset" });
+  CompletionSync.clearRemote();
+  updateCompletionUI();
+}
+
+/* ── 클립보드 복사 도우미 (https가 아니면 execCommand 대체) ── */
+function copyText(text) {
+  const fallback = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  };
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(() => true, () => fallback());
+    }
+  } catch (e) {}
+  return Promise.resolve(fallback());
+}
+
+/* ────────────── 우측 워크시트 패널 (내 작업표 · 프롬프트 모음 · 체크리스트) ────────────── */
+const WS_KEY = "deck:worksheet";
+const WS_TABS = [
+  {
+    label: "내 작업표", file: "AI비서-내-작업표.md",
+    text: [
+      "# 내 작업표", "",
+      "## 1. 나는 누구인가",
+      "- 하는 일:",
+      "- 요즘 가장 미루는 잔무:",
+      "- 이번 달에 꼭 지키고 싶은 것:", "",
+      "## 2. 이번 주에 AI에게 맡길 일 3가지",
+      "1.",
+      "2.",
+      "3.", "",
+      "## 3. 매주 반복할 루틴",
+      "- 돈 루틴 (언제 · 무엇을):",
+      "- 꿈 루틴 (언제 · 무엇을):", ""
+    ].join("\n")
+  },
+  {
+    label: "프롬프트 모음", file: "AI비서-프롬프트-모음.md",
+    text: [
+      "# 프롬프트 모음", "",
+      "## 01 · 내 조건표 만들기",
+      "(실습 1-1에서 ‘복사’한 문장을 여기에 붙여 넣으세요)", "",
+      "## 02 · 공고 5건 압축",
+      "-", "",
+      "## 03 · 영수증 정리",
+      "-", "",
+      "## 04 · 감상 한 줄 남기기",
+      "-", "",
+      "## 05 · 내 비서 첫 세팅",
+      "(실습 2-1에서 ‘복사’한 문장을 여기에 붙여 넣으세요)", ""
+    ].join("\n")
+  },
+  {
+    label: "체크리스트", file: "AI비서-체크리스트.md",
+    text: [
+      "# 체크리스트", "",
+      "## 오늘부터",
+      "- [ ] 내 조건표 1장 만들기",
+      "- [ ] 돈 루틴 1개 정하기 (예: 매월 첫 월요일 30분)",
+      "- [ ] 꿈 루틴 1개 정하기 (예: 매주 월요일 아침 공고 확인)",
+      "- [ ] 3일 안에 첫 요청 1개 보내 보기", "",
+      "## 개인정보 가리기 3원칙",
+      "- [ ] 계좌번호·주민번호는 가리고 넣는다",
+      "- [ ] 상대의 실명은 ‘A 거래처’로 바꾼다",
+      "- [ ] 숫자는 요약본으로 바꿔서 넣는다", "",
+      "## 실습",
+      "- [ ] 실습 1-1 · 공고 거르는 내 조건표",
+      "- [ ] 실습 2-1 · 내 비서 첫 세팅하기", ""
+    ].join("\n")
+  }
+];
+const wsEl = {
+  tabs: $$(".ws-tab"), text: $("#wsText"), collapse: $("#wsCollapse"), open: $("#wsOpen"),
+  copy: $("#wsCopy"), dl: $("#wsDownload"), upBtn: $("#wsUploadBtn"), file: $("#wsFile")
+};
+let WS = null;
+function wsDefaultOpen() { try { return window.matchMedia("(min-width: 1440px)").matches; } catch (e) { return false; } }
+function wsRead() {
+  try {
+    const v = JSON.parse(localStorage.getItem(WS_KEY) || "null");
+    if (v && Array.isArray(v.texts) && v.texts.length === WS_TABS.length && v.texts.every(t => typeof t === "string")) return v;
+  } catch (e) {}
+  return null;
+}
+function wsSave() { try { localStorage.setItem(WS_KEY, JSON.stringify(WS)); } catch (e) {} }
+function wsPaint() {
+  wsEl.tabs.forEach((b, i) => {
+    const on = i === WS.tab;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.tabIndex = on ? 0 : -1;
+  });
+  wsEl.text.value = WS.texts[WS.tab];
+  wsEl.text.setAttribute("aria-label", WS_TABS[WS.tab].label + " 내용");
+}
+function wsInit() {
+  const saved = wsRead();
+  WS = saved || { tab: 0, open: wsDefaultOpen(), texts: WS_TABS.map(t => t.text) };
+  WS.tab = (typeof WS.tab === "number" && WS.tab >= 0 && WS.tab < WS_TABS.length) ? WS.tab : 0;
+  if (typeof WS.open !== "boolean") WS.open = wsDefaultOpen();
+  document.body.classList.toggle("ws-open", WS.open);
+  wsPaint();
+}
+function wsSetOpen(open, silent) {
+  WS.open = !!open;
+  if (WS.open && tocIsMobile()) { document.body.classList.remove("toc-open"); updateTocBtn(); }
+  document.body.classList.toggle("ws-open", WS.open);
+  wsSave();
+  if (!silent) toast(WS.open ? "워크시트를 열었어요 — 적는 대로 이 브라우저에 저장됩니다" : "워크시트를 접었어요 — 오른쪽 ‘워크시트 열기’로 다시 엽니다");
+}
+function wsSelectTab(i) {
+  if (i < 0 || i >= WS_TABS.length) return;
+  WS.tab = i;
+  wsSave();
+  wsPaint();
+}
+function wsBind() {
+  wsEl.tabs.forEach(b => b.addEventListener("click", () => wsSelectTab(+b.dataset.tab)));
+  wsEl.collapse.addEventListener("click", () => wsSetOpen(false));
+  wsEl.open.addEventListener("click", () => wsSetOpen(true));
+  wsEl.text.addEventListener("input", () => { WS.texts[WS.tab] = wsEl.text.value; wsSave(); });
+  wsEl.copy.addEventListener("click", () => {
+    const text = WS.texts[WS.tab] || "";
+    copyText(text).then(ok => {
+      if (!ok) { toast("복사가 막혔어요 — 내용을 직접 선택해 복사해 주세요."); return; }
+      wsEl.copy.textContent = "복사됐어요 ✓"; wsEl.copy.classList.add("is-copied");
+      clearTimeout(wsEl.copy._t); wsEl.copy._t = setTimeout(() => { wsEl.copy.textContent = "복사"; wsEl.copy.classList.remove("is-copied"); }, 1600);
+      toast("‘" + WS_TABS[WS.tab].label + "’ 내용을 복사했어요 ✓");
+    });
+  });
+  wsEl.dl.addEventListener("click", () => {
+    const text = WS.texts[WS.tab] || "";
+    const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = WS_TABS[WS.tab].file;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("‘" + WS_TABS[WS.tab].label + "’을 " + WS_TABS[WS.tab].file + " 파일로 받았어요");
+  });
+  wsEl.upBtn.addEventListener("click", () => wsEl.file.click());
+  wsEl.file.addEventListener("change", () => {
+    const f = wsEl.file.files && wsEl.file.files[0];
+    if (!f) return;
+    if (f.size > 512 * 1024) { toast("파일이 너무 커요 (512KB 이하 .md/.txt만 불러옵니다)."); wsEl.file.value = ""; return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      WS.texts[WS.tab] = String(reader.result || "");
+      wsEl.text.value = WS.texts[WS.tab];
+      wsSave();
+      toast("‘" + f.name + "’ 파일을 ‘" + WS_TABS[WS.tab].label + "’ 탭에 불러왔어요");
+    };
+    reader.onerror = () => toast("파일을 읽지 못했어요. 다시 시도해 주세요.");
+    reader.readAsText(f, "UTF-8");
+    wsEl.file.value = "";
+  });
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -1427,16 +2139,21 @@ function applyLiveUI() {
   document.body.classList.toggle("is-teacher", LIVE.teacher);
   chkFollow.checked = LIVE.follow;
   chkLive.checked = LIVE.live;
+  btnCompletion.classList.toggle("active", LIVE.teacher && !document.body.classList.contains("cp-hidden"));
   applySectionsUI();
+  updateCompletionUI();
 }
 
 /* 수강생 모드 → 관리자(강사) 모드 */
 function enterAdmin() {
   if (ADMIN_PIN && window.prompt("관리자 PIN을 입력하세요") !== ADMIN_PIN) { toast("관리자 PIN이 맞지 않습니다."); return; }
   LIVE.teacher = true; LIVE.follow = false; LIVE.live = true;
+  document.body.classList.remove("cp-hidden");
   startHeartbeat();
   applyLiveUI();
   broadcastState();
+  updateCompletionUI();
+  const cp = $("#cpPanel"); if (cp && cp.scrollIntoView) { try { cp.scrollIntoView({ block: "nearest" }); } catch (e) {} }
   toast("관리자(강사) 모드 — 이 창을 수강생 창의 ‘따라가기’가 따라옵니다");
 }
 /* 관리자(강사) 모드 → 수강생 모드 */
@@ -1488,7 +2205,11 @@ function bindEvents() {
   btnPrev.addEventListener("click", () => stepSlide(-1));
   btnNext.addEventListener("click", () => stepSlide(1));
   btnToc.addEventListener("click", toggleToc);
-  $("#scrim").addEventListener("click", () => { document.body.classList.remove("toc-open"); updateTocBtn(); });
+  $("#scrim").addEventListener("click", () => {
+    document.body.classList.remove("toc-open");
+    if (WS && WS.open && tocIsMobile()) wsSetOpen(false, true);
+    updateTocBtn();
+  });
   btnFull.addEventListener("click", toggleFullscreen);
   document.addEventListener("fullscreenchange", () => { btnFull.textContent = document.fullscreenElement ? "전체 화면 끄기" : "전체 화면"; });
   btnNotes.addEventListener("click", () => setNotes(!notesOpen));
@@ -1498,6 +2219,19 @@ function bindEvents() {
   btnAdminExit.addEventListener("click", exitAdmin);
   chkLive.addEventListener("change", () => setLive(chkLive.checked));
   chkFollow.addEventListener("change", () => setFollow(chkFollow.checked));
+
+  /* 관리자: 실습 완료 현황 패널 보기/숨기기 · 시뮬레이션 +1 · 초기화 */
+  btnCompletion.addEventListener("click", () => {
+    const hide = !document.body.classList.contains("cp-hidden");
+    document.body.classList.toggle("cp-hidden", hide);
+    btnCompletion.classList.toggle("active", LIVE.teacher && !hide);
+    if (!hide) {
+      if (tocIsMobile()) { document.body.classList.add("toc-open"); if (WS && WS.open) wsSetOpen(false, true); updateTocBtn(); }
+      const cp = $("#cpPanel"); if (cp && cp.scrollIntoView) { try { cp.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+    }
+  });
+  $("#cpSim").addEventListener("click", () => { simulateStudent(); toast("시뮬레이션 +1 — 가짜 수강생 1명이 모든 실습을 끝낸 것으로 더했습니다"); });
+  $("#cpReset").addEventListener("click", () => { resetAllCompletions(); toast("실습 완료 상태를 모두 초기화했습니다"); });
 
   /* 목차: 묶음 접기/펼치기 + (관리자 모드) 섹션 공개/비공개 토글 */
   tocEl.addEventListener("click", e => {
@@ -1521,8 +2255,38 @@ function bindEvents() {
     go(+card.dataset.idx);
   });
 
-  /* 슬라이드 안: 영상 재생 / 자리표시 링크 안내 (이벤트 위임) */
+  /* 슬라이드 안: 실습 버튼 · 영상 재생 · 자리표시 링크 안내 (이벤트 위임) */
   stage.addEventListener("click", e => {
+    /* 실습: ✓ 끝냈습니다 토글 */
+    const doneBtn = e.target.closest(".pr-done-btn");
+    if (doneBtn) {
+      const slideEl = doneBtn.closest(".slide");
+      const slideId = slideEl && slideEl.dataset.slide;
+      if (slideId) {
+        const next = !isMyDone(slideId);
+        setMyCompletion(slideId, next);
+        toast(next
+          ? (LIVE.teacher ? "끝냈습니다 ✓ — 현재 완료 " + countDone(slideId) + "명" : "끝냈습니다 ✓ — 강사 화면에 완료로 표시됩니다")
+          : "완료를 취소했습니다");
+      }
+      return;
+    }
+    /* 실습: 복사 — 채운 값 그대로 치환된 완성 프롬프트 문장이 복사됨 */
+    const copyBtn = e.target.closest(".pr-copy");
+    if (copyBtn) {
+      const slideEl = copyBtn.closest(".slide");
+      const s = slideEl && SLIDES.find(x => x.id === slideEl.dataset.slide);
+      if (s && s.prompt) {
+        const built = practicePromptText(s.prompt, loadPracticeState(s.id));
+        copyText(built.text).then(ok => {
+          if (!ok) { toast("복사가 막혔어요 — 카드 안의 문장을 직접 선택해 복사해 주세요."); return; }
+          copyBtn.textContent = "복사됐어요 ✓"; copyBtn.classList.add("is-copied");
+          clearTimeout(copyBtn._t); copyBtn._t = setTimeout(() => { copyBtn.textContent = "복사"; copyBtn.classList.remove("is-copied"); }, 1800);
+          toast(built.empty ? "복사됐어요 ✓ — 빈칸 " + built.empty + "개는 밑줄(__)로 남았어요" : "복사됐어요 ✓ — 채운 값 그대로 AI 대화창에 붙여 넣으세요");
+        });
+      }
+      return;
+    }
     const frame = e.target.closest(".vid-frame");
     if (frame) {
       const id = frame.getAttribute("data-yt");
@@ -1546,6 +2310,30 @@ function bindEvents() {
     if (ph) { e.preventDefault(); toast("자리표시 링크입니다 — SLIDES 배열의 href(또는 url)를 실제 주소로 바꿔 주세요."); }
   });
 
+  /* 실습 슬라이드: 인라인 빈칸·드롭다운 → localStorage에 자동 저장 + 빈칸 크기 맞추기 */
+  stage.addEventListener("input", e => {
+    const inp = e.target.closest && e.target.closest(".pr-in");
+    if (!inp) return;
+    const slideEl = inp.closest(".slide");
+    const sid = slideEl && slideEl.dataset.slide;
+    if (!sid) return;
+    const st = loadPracticeState(sid);
+    st.fields[inp.dataset.field] = inp.value;
+    savePracticeState(sid, st);
+    const ghost = inp.parentElement && inp.parentElement.querySelector(".pr-blank-ghost");
+    if (ghost) ghost.textContent = inp.value || inp.placeholder || " ";
+  });
+  stage.addEventListener("change", e => {
+    const sel = e.target.closest && e.target.closest(".pr-sel");
+    if (!sel) return;
+    const slideEl = sel.closest(".slide");
+    const sid = slideEl && slideEl.dataset.slide;
+    if (!sid) return;
+    const st = loadPracticeState(sid);
+    st.fields[sel.dataset.field] = sel.value;
+    savePracticeState(sid, st);
+  });
+
   /* 키보드 */
   document.addEventListener("keydown", e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -1560,6 +2348,7 @@ function bindEvents() {
       if (overlayOpen) { setOverlay(false); return; }
       if (notesOpen) { setNotes(false); return; }
       if (document.body.classList.contains("toc-open")) { document.body.classList.remove("toc-open"); updateTocBtn(); return; }
+      if (tocIsMobile() && WS && WS.open) { wsSetOpen(false, true); return; }
       return;
     }
     if (e.key === "ArrowRight" || e.key === "PageDown" || (isSpace && !e.shiftKey)) { e.preventDefault(); stepSlide(1); return; }
@@ -1583,7 +2372,16 @@ function bindEvents() {
   $("#sideFoot").innerHTML = DECK.foot;
   buildTOC();
   buildOverlay();
+  buildCompletionPanel();
+  wsInit();
+  wsBind();
   Sync.init();
+  CompletionSync.subscribeCompletions((mode, payload) => {
+    if (mode === "reset") { COMPLETIONS = {}; saveCompletionsAll(); }
+    else if (mode === "snapshot") replaceCompletions(payload);
+    else applyCompletionRecords(payload);
+    updateCompletionUI();
+  });
   bindEvents();
   applyLiveUI();
   if (!SLIDES.some(s => "#" + s.id === location.hash)) {
